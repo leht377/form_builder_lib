@@ -88,7 +88,6 @@ export default defineConfig({
         'axios',
         'clsx',
         'lucide-react',
-        'sonner',
         'tailwind-merge',
         'zod',
         'zustand',
@@ -97,9 +96,7 @@ export default defineConfig({
         '@dnd-kit/utilities',
         '@hookform/resolvers',
         'react-hook-form',
-        'react-select',
-        'next-themes',
-        'radix-ui'
+        'react-select'
       ],
       output: {
         banner: `'use client';\nif (typeof globalThis !== 'undefined' && typeof globalThis.self === 'undefined') {\n  globalThis.self = globalThis;\n}\n`,

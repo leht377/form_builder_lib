@@ -367,21 +367,23 @@ const FormEditor = ({ id, handleCreateNewVersion, isLoadig }: Props) => {
         </DragOverlay>
       </DndContext>
 
-      <RenderDialog
-        onEditSection={handleEditSection}
-        onEditInput={handleEditInput}
-        onDeleteSection={handleDeleteSection}
-        onDeleteInput={handleDeleteQuestion}
-      />
-      <FormVersionConfirmationDialog
-        open={showConfirmDialog}
-        hasHandleCreateNewVersion={Boolean(handleCreateNewVersion)}
-        onOpenChange={setShowConfirmDialog}
-        onConfirm={handleConfirmAction}
-        title='¿Crear nueva versión del formulario?'
-        description='Como este formulario ya tiene respuestas registradas, se creará una nueva versión con los cambios. Las respuestas anteriores no serán modificadas.'
-        isLoading={isLoadingSection || isLoadingInput}
-      />
+      <div className='sdi-form-builder-root'>
+        <RenderDialog
+          onEditSection={handleEditSection}
+          onEditInput={handleEditInput}
+          onDeleteSection={handleDeleteSection}
+          onDeleteInput={handleDeleteQuestion}
+        />
+        <FormVersionConfirmationDialog
+          open={showConfirmDialog}
+          hasHandleCreateNewVersion={Boolean(handleCreateNewVersion)}
+          onOpenChange={setShowConfirmDialog}
+          onConfirm={handleConfirmAction}
+          title='¿Crear nueva versión del formulario?'
+          description='Como este formulario ya tiene respuestas registradas, se creará una nueva versión con los cambios. Las respuestas anteriores no serán modificadas.'
+          isLoading={isLoadingSection || isLoadingInput}
+        />
+      </div>
     </>
   )
 }

@@ -6,7 +6,7 @@ Librería de componentes React para la creación, edición visual (drag-and-drop
 
 ## ✨ Características Principales
 
-- 🛡️ **Aislamiento Total de Estilos (Zero CSS Collisions):** Todos los estilos y variables CSS están encapsulados bajo el namespace `.sdi-form-builder-root`, evitando que las reglas o variables de Tailwind (`--background`, `--foreground`, `--primary`, etc.) colisionen con los estilos globales de tu aplicación anfitriona.
+- 🛡️ **Aislamiento Total de Estilos (Zero CSS Collisions):** Todos los estilos y variables CSS están encapsulados bajo el namespace `.sdi-form-builder-root` con tokens prefijados (`--sdi-form-build-*`), evitando colisiones con Tailwind o `shadcn/ui` de tu aplicación anfitriona.
 - 🎨 **Soporte Nativo de Modo Oscuro:** Compatible con modo claro y oscuro (`.dark`), sincronizándose automáticamente con el tema de tu aplicación.
 - 🧩 **Componentes Listos para Usar:**
   - `FormEditor`: Editor interactivo con drag-and-drop (`@dnd-kit`) para organizar secciones y campos.
@@ -31,7 +31,6 @@ yarn add sdi-form-builder
 
 - **React:** `>=18.0.0`
 - **React DOM:** `>=18.0.0`
-- **Radix UI:** `^1`
 
 ---
 

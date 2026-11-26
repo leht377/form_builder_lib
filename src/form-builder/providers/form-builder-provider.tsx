@@ -1,6 +1,6 @@
 import { type PropsWithChildren } from 'react'
 import { FormBuilderConfigProvider, type FormBuilderConfig } from '../config/form-builder-config'
-import { Toaster } from 'sonner'
+import { Toaster } from '../../components/react-sonner'
 
 interface FormBuilderProviderProps extends PropsWithChildren {
   config: Partial<FormBuilderConfig>

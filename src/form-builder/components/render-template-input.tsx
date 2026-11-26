@@ -1,14 +1,9 @@
 import React, { type JSX } from 'react'
+import { ChevronDownIcon } from 'lucide-react'
 import type { FormQuestionTypeInput } from '../types/form-builder.types'
-import { Select, SelectContent, SelectGroup, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
-
-// const ReactQuill = dynamic(() => import("react-quill-new"), {
-//   ssr: false, // <-- LO IMPORTANTE
-// });
-// import 'react-quill-new/dist/quill.snow.css';
 
 interface Props {
   type: FormQuestionTypeInput
@@ -22,16 +17,15 @@ interface Props {
 
 const InputSelect = ({ placeholder }: { placeholder: string }) => {
   return (
-    <Select>
-      <SelectTrigger className='w-full'>
-        <SelectValue placeholder={placeholder} />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>Opciones</SelectLabel>
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+    <div
+      role="combobox"
+      aria-expanded="false"
+      aria-disabled="true"
+      className="flex h-8 w-full items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap text-muted-foreground select-none dark:bg-input/30"
+    >
+      <span className="truncate">{placeholder || 'Seleccionar...'}</span>
+      <ChevronDownIcon className="pointer-events-none size-4 shrink-0 text-muted-foreground" />
+    </div>
   )
 }
 const RenderTemplateInput = ({

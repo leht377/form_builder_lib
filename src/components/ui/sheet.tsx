@@ -1,86 +1,187 @@
 import * as React from "react"
-import { Dialog as SheetPrimitive } from "radix-ui"
+import { XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
-  return <SheetPrimitive.Root data-slot="sheet" {...props} />
+interface SheetContextValue {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  titleId: string
+  descriptionId: string
 }
 
-function SheetTrigger({
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
-  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
+const SheetContext = React.createContext<SheetContextValue | null>(null)
+
+function useSheetContext() {
+  const ctx = React.useContext(SheetContext)
+  if (!ctx) {
+    throw new Error("Sheet components must be used within <Sheet>")
+  }
+  return ctx
 }
 
-function SheetClose({
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Close>) {
-  return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
-}
+function Sheet({
+  open: controlledOpen,
+  defaultOpen = false,
+  onOpenChange,
+  children,
+}: {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  children?: React.ReactNode
+}) {
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
+  const baseId = React.useId()
 
-function SheetPortal({
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Portal>) {
-  return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />
-}
+  const open = controlledOpen !== undefined ? controlledOpen : uncontrolledOpen
+  const handleOpenChange = React.useCallback(
+    (next: boolean) => {
+      if (controlledOpen === undefined) {
+        setUncontrolledOpen(next)
+      }
+      onOpenChange?.(next)
+    },
+    [controlledOpen, onOpenChange]
+  )
 
-function SheetOverlay({
-  className,
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Overlay>) {
   return (
-    <SheetPrimitive.Overlay
-      data-slot="sheet-overlay"
-      className={cn(
-        "sdi-form-builder-root fixed inset-0 z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
-        className
-      )}
+    <SheetContext.Provider
+      value={{
+        open,
+        onOpenChange: handleOpenChange,
+        titleId: `${baseId}-title`,
+        descriptionId: `${baseId}-description`,
+      }}
+    >
+      {children}
+    </SheetContext.Provider>
+  )
+}
+
+function SheetTrigger({ onClick, ...props }: React.ComponentProps<"button">) {
+  const { onOpenChange } = useSheetContext()
+  return (
+    <button
+      type="button"
+      data-slot="sheet-trigger"
+      onClick={(e) => {
+        onOpenChange(true)
+        onClick?.(e)
+      }}
       {...props}
     />
   )
 }
+
+function SheetClose({ onClick, ...props }: React.ComponentProps<"button">) {
+  const { onOpenChange } = useSheetContext()
+  return (
+    <button
+      type="button"
+      data-slot="sheet-close"
+      onClick={(e) => {
+        onOpenChange(false)
+        onClick?.(e)
+      }}
+      {...props}
+    />
+  )
+}
+
+const SHEET_SIDE_CLASSES = {
+  right:
+    "inset-y-0 right-0 left-auto h-dvh max-h-dvh w-3/4 border-l sm:max-w-sm open:animate-[sdi-form-build-slide-in-right_200ms_ease-out]",
+  left: "inset-y-0 left-0 right-auto h-dvh max-h-dvh w-3/4 border-r sm:max-w-sm open:animate-[sdi-form-build-slide-in-left_200ms_ease-out]",
+  top: "inset-x-0 top-0 bottom-auto h-auto w-full max-w-none border-b open:animate-[sdi-form-build-slide-in-top_200ms_ease-out]",
+  bottom:
+    "inset-x-0 bottom-0 top-auto h-auto w-full max-w-none border-t open:animate-[sdi-form-build-slide-in-bottom_200ms_ease-out]",
+} as const
 
 function SheetContent({
   className,
   children,
   side = "right",
   showCloseButton = true,
+  onCancel,
   ...props
-}: React.ComponentProps<typeof SheetPrimitive.Content> & {
+}: Omit<React.ComponentProps<"dialog">, "open"> & {
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
 }) {
+  const { open, onOpenChange, titleId, descriptionId } = useSheetContext()
+  const dialogRef = React.useRef<HTMLDialogElement>(null)
+  const pressedOutsideRef = React.useRef(false)
+
+  React.useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+
+    if (open && !dialog.open) {
+      dialog.showModal()
+    } else if (!open && dialog.open) {
+      dialog.close()
+    }
+  }, [open])
+
+  if (!open) return null
+
+  const isPointerOutside = (e: React.PointerEvent<HTMLDialogElement>) => {
+    const dialog = dialogRef.current
+    if (!dialog) return false
+    const rect = dialog.getBoundingClientRect()
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    )
+  }
+
   return (
-    <SheetPortal>
-      <SheetOverlay />
-      <SheetPrimitive.Content
-        data-slot="sheet-content"
-        data-side={side}
-        className={cn(
-          "sdi-form-builder-root fixed z-50 flex flex-col gap-4 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
-          className
-        )}
-        {...props}
-      >
-        {children}
-        {showCloseButton && (
-          <SheetPrimitive.Close data-slot="sheet-close" asChild>
-            <Button
-              variant="ghost"
-              className="absolute top-3 right-3"
-              size="icon-sm"
-            >
-              <XIcon
-              />
-              <span className="sr-only">Close</span>
-            </Button>
-          </SheetPrimitive.Close>
-        )}
-      </SheetPrimitive.Content>
-    </SheetPortal>
+    <dialog
+      ref={dialogRef}
+      data-slot="sheet-content"
+      data-side={side}
+      aria-labelledby={titleId}
+      aria-describedby={descriptionId}
+      onCancel={(e) => {
+        e.preventDefault()
+        onCancel?.(e)
+        onOpenChange(false)
+      }}
+      onPointerDown={(e) => {
+        pressedOutsideRef.current = isPointerOutside(e)
+      }}
+      onPointerUp={(e) => {
+        if (pressedOutsideRef.current && isPointerOutside(e)) {
+          onOpenChange(false)
+        }
+        pressedOutsideRef.current = false
+      }}
+      className={cn(
+        "sdi-form-builder-root fixed z-50 m-0 flex flex-col gap-4 bg-background bg-clip-padding p-0 text-sm text-foreground shadow-lg outline-none backdrop:bg-black/20 backdrop:backdrop-blur-xs",
+        SHEET_SIDE_CLASSES[side],
+        className
+      )}
+      {...props}
+    >
+      {children}
+      {showCloseButton && (
+        <Button
+          type="button"
+          variant="ghost"
+          className="absolute top-3 right-3"
+          size="icon-sm"
+          aria-label="Cerrar"
+          onClick={() => onOpenChange(false)}
+        >
+          <XIcon />
+          <span className="sr-only">Close</span>
+        </Button>
+      )}
+    </dialog>
   )
 }
 
@@ -104,12 +205,11 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function SheetTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Title>) {
+function SheetTitle({ className, ...props }: React.ComponentProps<"h2">) {
+  const { titleId } = useSheetContext()
   return (
-    <SheetPrimitive.Title
+    <h2
+      id={titleId}
       data-slot="sheet-title"
       className={cn("text-base font-medium text-foreground", className)}
       {...props}
@@ -117,12 +217,11 @@ function SheetTitle({
   )
 }
 
-function SheetDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Description>) {
+function SheetDescription({ className, ...props }: React.ComponentProps<"p">) {
+  const { descriptionId } = useSheetContext()
   return (
-    <SheetPrimitive.Description
+    <p
+      id={descriptionId}
       data-slot="sheet-description"
       className={cn("text-sm text-muted-foreground", className)}
       {...props}

@@ -7,7 +7,7 @@ import DynamicForm from './form-builder/dynamic-form'
 // import FormBuilder from "./form-builder/form-builder".
 
 function App() {
-  const [curr, setCurr] = useState('62')
+  const [curr, setCurr] = useState('1')
   const handleCreateNewVersion = async () => {
     setCurr((prev) => String(Number(prev) + 1))
   }

@@ -28,7 +28,7 @@ export function DialogDeleteInput({ visible, close, data, deleteInput }: Props) 
   }
 
   return (
-    <AlertDialog open={visible} onOpenChange={() => {}}>
+    <AlertDialog open={visible} onOpenChange={(isOpen) => !isOpen && !isLoading && close()}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <div className='flex items-center gap-3'>
