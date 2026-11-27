@@ -19,9 +19,17 @@ type DynamicFormRenderProps = Omit<
 interface Props extends DynamicFormRenderProps {
   formId: string
   formResponseId: string
+  mode?: 'strict' | 'optional'
+  onSuccessSubmit?: () => void
 }
 
-const DynamicForm = ({ formId, formResponseId, ...renderFormProps }: Props) => {
+const DynamicForm = ({
+  formId,
+  formResponseId,
+  mode = 'strict',
+  onSuccessSubmit,
+  ...renderFormProps
+}: Props) => {
   const { userId } = useFormBuilderConfig()
   const { data: form, isLoading: isLoadignForm } = useShowApiForm(formId)
   const {
@@ -53,6 +61,7 @@ const DynamicForm = ({ formId, formResponseId, ...renderFormProps }: Props) => {
       onSuccess() {
         toast.success('Información actualizada con éxito!')
         void refetchFormResponse()
+        onSuccessSubmit?.()
       },
       onError(error) {
         errorhandler(error as AxiosError)
@@ -63,7 +72,7 @@ const DynamicForm = ({ formId, formResponseId, ...renderFormProps }: Props) => {
   if (isLoadignForm || isLoadingResponse) return <FormLoading />
   if (!form) return <FormNotFound />
 
-  const formSchema = formBuilderSchema(form, 'strict')
+  const formSchema = formBuilderSchema(form, mode)
 
   return (
     <RenderForm

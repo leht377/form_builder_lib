@@ -8,8 +8,10 @@ export { default as DynamicForm } from './form-builder/dynamic-form'
 // 2. Utilidades de Esquema y Respuestas
 export {
   formBuilderSchema,
+  extractInitialValues,
   mapDynamicFormAnswerToFormAnswer
 } from './form-builder/utils/dynamic-form-utils'
+export { useDynamicFormSubmit } from './form-builder/hooks/use-dynamic-form-submit'
 
 // 3. Providers y Configuración
 export * from './form-builder/providers'
