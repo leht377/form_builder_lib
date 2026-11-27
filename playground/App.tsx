@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { DynamicForm, FormEditor } from '../src'
 
 function App() {
-  const [curr, setCurr] = useState('62')
+  const [curr, setCurr] = useState('60')
   const handleCreateNewVersion = async () => {
     setCurr((prev) => String(Number(prev) + 1))
   }

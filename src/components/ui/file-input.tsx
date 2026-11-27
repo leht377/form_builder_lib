@@ -71,7 +71,7 @@ export function FileInput({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed p-6 text-center transition-colors',
+        'flex flex-col items-center justify-center gap-3 rounded-lg border-gray-400 border border-dashed  p-6 text-center transition-colors',
         isDragging && 'border-primary bg-primary/5',
         disabled && 'opacity-50 cursor-not-allowed',
         className
@@ -149,7 +149,7 @@ export function FileInput({
                     type='button'
                     onClick={() => handleDownload(file)}
                     disabled={
-                      (!file.url  && !file.file) || (Boolean(file.url) && isDownloading)
+                      (!file.url && !file.file) || (Boolean(file.url) && isDownloading)
                     }
                     className='p-1 hover:bg-accent rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
                     title='Descargar archivo'
