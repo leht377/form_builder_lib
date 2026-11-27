@@ -21,7 +21,8 @@ export default defineConfig([
     },
     rules: {
       'react-hooks/exhaustive-deps': 'off',
-      '@typescript-eslint/no-explicit-any': 'off'
+      '@typescript-eslint/no-explicit-any': 'off',
+      'react-refresh/only-export-components': 'off'
     }
   }
 ])

@@ -29,12 +29,16 @@ export const useSimpleQuery = <TData, TError = Error>({
   onSuccess,
   onError
 }: UseSimpleQueryOptions<TData, TError>) => {
+  const depsKey = JSON.stringify(deps)
   const [data, setData] = useState<TData | undefined>(undefined)
   const [error, setError] = useState<TError | null>(null)
-  const [isLoading, setIsLoading] = useState<boolean>(enabled)
+  const [settledKey, setSettledKey] = useState<string | null>(null)
+  const [isRefetching, setIsRefetching] = useState(false)
+
   const queryFnRef = useRef(queryFn)
   const onSuccessRef = useRef(onSuccess)
   const onErrorRef = useRef(onError)
+  const activeQueryIdRef = useRef(0)
 
   useEffect(() => {
     queryFnRef.current = queryFn
@@ -42,33 +46,76 @@ export const useSimpleQuery = <TData, TError = Error>({
     onErrorRef.current = onError
   }, [queryFn, onSuccess, onError])
 
-  const refetch = useCallback(async (): Promise<RefetchResult<TData, TError>> => {
-    setIsLoading(true)
-    setError(null)
+  const executeQuery = useCallback(
+    async (targetKey: string, manual: boolean): Promise<RefetchResult<TData, TError>> => {
+      const queryId = ++activeQueryIdRef.current
+      if (manual) {
+        setIsRefetching(true)
+        setError(null)
+      }
 
-    try {
-      const nextData = await queryFnRef.current()
-      setData(nextData)
-      onSuccessRef.current?.(nextData)
-      return { data: nextData }
-    } catch (err) {
-      const normalizedError = err as TError
-      setError(normalizedError)
-      onErrorRef.current?.(normalizedError)
-      return { error: normalizedError }
-    } finally {
-      setIsLoading(false)
-    }
-  }, [])
+      try {
+        const nextData = await queryFnRef.current()
+        if (queryId === activeQueryIdRef.current) {
+          setData(nextData)
+          setError(null)
+          setSettledKey(targetKey)
+          setIsRefetching(false)
+          onSuccessRef.current?.(nextData)
+        }
+        return { data: nextData }
+      } catch (err) {
+        const normalizedError = err as TError
+        if (queryId === activeQueryIdRef.current) {
+          setError(normalizedError)
+          setSettledKey(targetKey)
+          setIsRefetching(false)
+          onErrorRef.current?.(normalizedError)
+        }
+        return { error: normalizedError }
+      }
+    },
+    []
+  )
+
+  const refetch = useCallback(
+    () => executeQuery(depsKey, true),
+    [executeQuery, depsKey]
+  )
 
   useEffect(() => {
     if (!enabled) {
-      setIsLoading(false)
       return
     }
 
-    void refetch()
-  }, [enabled, ...deps])
+    let cancelled = false
+    const queryId = ++activeQueryIdRef.current
+
+    void (async () => {
+      try {
+        const nextData = await queryFnRef.current()
+        if (!cancelled && queryId === activeQueryIdRef.current) {
+          setData(nextData)
+          setError(null)
+          setSettledKey(depsKey)
+          onSuccessRef.current?.(nextData)
+        }
+      } catch (err) {
+        const normalizedError = err as TError
+        if (!cancelled && queryId === activeQueryIdRef.current) {
+          setError(normalizedError)
+          setSettledKey(depsKey)
+          onErrorRef.current?.(normalizedError)
+        }
+      }
+    })()
+
+    return () => {
+      cancelled = true
+    }
+  }, [enabled, depsKey])
+
+  const isLoading = enabled && (isRefetching || settledKey !== depsKey)
 
   return {
     data,

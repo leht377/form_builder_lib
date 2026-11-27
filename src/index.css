@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../src");
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -24,6 +24,8 @@
     --sdi-form-build-input: oklch(0.922 0 0);
     --sdi-form-build-ring: oklch(0.708 0 0);
     --sdi-form-build-radius: 0.625rem;
+    font-family: var(--sdi-form-build-font-sans, inherit);
+    color: var(--sdi-form-build-foreground);
   }
 
   .sdi-form-builder-root.dark,
@@ -58,9 +60,20 @@
     overflow: hidden;
     overscroll-behavior: contain;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sdi-form-builder-root *,
+    .sdi-form-builder-root ::before,
+    .sdi-form-builder-root ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @theme inline {
+  --font-sans: var(--sdi-form-build-font-sans, inherit);
   --color-ring: var(--sdi-form-build-ring);
   --color-input: var(--sdi-form-build-input);
   --color-border: var(--sdi-form-build-border);

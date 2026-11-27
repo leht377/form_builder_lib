@@ -153,10 +153,13 @@ export default function DynamicFormPage({ formId, responseId }: { formId: string
 | `FormEditor` | Componente | Editor drag-and-drop de secciones y campos |
 | `RenderForm` | Componente | Renderizador de esquemas de formularios |
 | `DynamicForm` | Componente | Formulario auto-conectado a endpoints de API |
-| `FormBuilderProvider` | Proveedor | Contexto global de configuración para la librería |
+| `FormBuilderProvider` | Proveedor | Contexto global de configuración y notificaciones |
+| `configureFormBuilder` | Función | Configura `apiBaseUrl`, `token`/`authToken` y `userId` fuera de React |
+| `useFormBuilderConfig` | Hook | Accede a la configuración activa de la librería |
 | `formBuilderSchema` | Función | Normalizador y constructor de esquemas de validación |
 | `mapDynamicFormAnswerToFormAnswer` | Función | Utilidad para mapeo y conversión de respuestas |
-| `type Form` | Tipo | Interfaz del modelo de formulario |
+| `LIB_VERSION` | Constante | Versión actual del paquete (`sdi-form-builder`) |
+| `type Form`, `FormDynamicSchema`, `FormBuilderConfig` | Tipos | Interfaces principales del modelo y configuración |
 
 ---
 

@@ -166,6 +166,19 @@ function DropdownMenuTrigger({
 }
 
 function DropdownMenuContent({
+  align = "start",
+  sideOffset = 4,
+  ...props
+}: React.ComponentProps<"div"> & {
+  align?: "start" | "center" | "end"
+  sideOffset?: number
+}) {
+  const { open } = useDropdownMenuContext()
+  if (!open) return null
+  return <DropdownMenuContentOpen align={align} sideOffset={sideOffset} {...props} />
+}
+
+function DropdownMenuContentOpen({
   className,
   align = "start",
   sideOffset = 4,
@@ -176,15 +189,10 @@ function DropdownMenuContent({
   align?: "start" | "center" | "end"
   sideOffset?: number
 }) {
-  const { open, contentRef, triggerRef, menuId, triggerId } = useDropdownMenuContext()
+  const { contentRef, triggerRef, menuId, triggerId } = useDropdownMenuContext()
   const [coords, setCoords] = React.useState<{ top: number; left: number } | null>(null)
 
   React.useLayoutEffect(() => {
-    if (!open) {
-      setCoords(null)
-      return
-    }
-
     const updatePosition = () => {
       const trigger = triggerRef.current
       const menu = contentRef.current
@@ -230,9 +238,7 @@ function DropdownMenuContent({
       window.removeEventListener("resize", updatePosition)
       window.removeEventListener("scroll", updatePosition, true)
     }
-  }, [open, align, sideOffset, triggerRef, contentRef])
-
-  if (!open) return null
+  }, [align, sideOffset, triggerRef, contentRef])
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e)

@@ -1,13 +1,17 @@
-import { createContext, useContext, useMemo, type PropsWithChildren } from 'react'
+import { createContext, useContext, useLayoutEffect, useMemo, type PropsWithChildren } from 'react'
 
 export interface FormBuilderConfig {
   apiBaseUrl: string
   userId: string
+  token?: string
+  authToken?: string
 }
 
 const DEFAULT_CONFIG: FormBuilderConfig = {
   apiBaseUrl: '',
-  userId: ''
+  userId: '',
+  token: '',
+  authToken: ''
 }
 
 let runtimeConfig: FormBuilderConfig = DEFAULT_CONFIG
@@ -23,7 +27,7 @@ export const configureFormBuilder = (config: Partial<FormBuilderConfig>) => {
 
 export const getFormBuilderConfig = () => runtimeConfig
 
-interface FormBuilderConfigProviderProps extends PropsWithChildren {
+export interface FormBuilderConfigProviderProps extends PropsWithChildren {
   config: Partial<FormBuilderConfig>
 }
 
@@ -31,15 +35,21 @@ export const FormBuilderConfigProvider = ({
   config,
   children
 }: FormBuilderConfigProviderProps) => {
-  const mergedConfig = useMemo(
+  const { apiBaseUrl, userId, token, authToken } = config
+
+  const mergedConfig = useMemo<FormBuilderConfig>(
     () => ({
-      ...runtimeConfig,
-      ...config
+      apiBaseUrl: apiBaseUrl ?? runtimeConfig.apiBaseUrl,
+      userId: userId ?? runtimeConfig.userId,
+      token: token ?? runtimeConfig.token,
+      authToken: authToken ?? runtimeConfig.authToken
     }),
-    [config]
+    [apiBaseUrl, userId, token, authToken]
   )
 
-  runtimeConfig = mergedConfig
+  useLayoutEffect(() => {
+    configureFormBuilder(mergedConfig)
+  }, [mergedConfig])
 
   return (
     <FormBuilderConfigContext.Provider value={mergedConfig}>

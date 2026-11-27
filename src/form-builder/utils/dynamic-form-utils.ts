@@ -163,7 +163,7 @@ export const buildZodSchema = (
         }
 
         break
-      case 'number':
+      case 'number': {
         let numberSchema: ZodTypeAny = z.number({
           required_error: `${field.label} es obligatorio`,
           invalid_type_error: `${field.label} debe ser un numero valido`
@@ -200,6 +200,7 @@ export const buildZodSchema = (
         }, numberSchema)
 
         break
+      }
       case 'text':
         zodField = z.string({
           required_error: `${field.label} es obligatorio`,

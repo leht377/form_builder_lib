@@ -1,29 +1,60 @@
-import * as icons from "lucide-react";
-import React from "react";
+import {
+  AlertTriangle,
+  Calendar,
+  CircleArrowDown,
+  EllipsisVertical,
+  FileQuestion,
+  Folder,
+  GripVertical,
+  Hash,
+  LayoutPanelTop,
+  ListChecks,
+  Loader,
+  Lock,
+  LockOpen,
+  NotepadText,
+  Settings,
+  Trash2,
+  type LucideProps
+} from 'lucide-react'
+import React from 'react'
 
-// Tipo para las propiedades de los iconos de Lucide
-type LucideIconProps = React.ComponentProps<typeof icons.AlertCircle>;
+const ICON_MAP = {
+  AlertTriangle,
+  Calendar,
+  CircleArrowDown,
+  EllipsisVertical,
+  FileQuestion,
+  Folder,
+  GripVertical,
+  Hash,
+  LayoutPanelTop,
+  ListChecks,
+  Loader,
+  Lock,
+  LockOpen,
+  NotepadText,
+  Settings,
+  Trash2
+} as const
 
-// Tipo para los nombres de los iconos
-export type IconName = keyof typeof icons;
+export type IconName = keyof typeof ICON_MAP
 
-// Propiedades para nuestro componente BaseIcon
-interface BaseIconProps extends Omit<LucideIconProps, "ref"> {
-	name: IconName;
+interface BaseIconProps extends Omit<LucideProps, 'ref'> {
+  name: IconName
 }
 
 const BaseIcon = React.memo<BaseIconProps>(({ name, ...props }) => {
-	const LucideIcon = icons[name] as React.ComponentType<LucideIconProps>;
+  const LucideIcon = ICON_MAP[name]
 
-	if (!LucideIcon) {
-		console.warn(`Icon "${name}" not found in Lucide React`);
-		return null;
-	}
+  if (!LucideIcon) {
+    console.warn(`Icon "${name}" not found in BaseIcon map`)
+    return null
+  }
 
-	return <LucideIcon {...props} />;
-});
+  return <LucideIcon {...props} />
+})
 
-// ✅ Necesario para evitar error de ESLint
-BaseIcon.displayName = "BaseIcon";
+BaseIcon.displayName = 'BaseIcon'
 
-export default BaseIcon;
+export default BaseIcon

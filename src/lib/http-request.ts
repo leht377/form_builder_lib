@@ -1,6 +1,7 @@
 import { type AxiosRequestConfig, type AxiosResponse, type Method } from 'axios'
 import axiosInstance from './axios-instance'
 import type { ResponseAPI } from '../types/response.types'
+import { getFormBuilderConfig } from '../form-builder/config/form-builder-config'
 
 const convertBooleanParamsToNumber = <T extends Record<string, unknown>>(
   params: T
@@ -10,6 +11,7 @@ const convertBooleanParamsToNumber = <T extends Record<string, unknown>>(
     return acc
   }, {} as Record<string, unknown>)
 }
+
 interface HttpRequestProps extends Omit<AxiosRequestConfig, 'data' | 'params' | 'url' | 'method'> {
   data?: any
   url: string
@@ -26,7 +28,8 @@ export const httpRequest = async <TResponse extends Record<string, any>>({
   headers,
   ...rest
 }: HttpRequestProps): Promise<AxiosResponse<ResponseAPI<TResponse>>> => {
-  const token =  "token" // storage.get(ACCESS_TOKEN) as string
+  const runtimeCfg = getFormBuilderConfig()
+  const token = runtimeCfg.token || runtimeCfg.authToken || ''
 
   const config: AxiosRequestConfig = {
     ...rest,
@@ -36,8 +39,9 @@ export const httpRequest = async <TResponse extends Record<string, any>>({
     params: params ? convertBooleanParamsToNumber(params) : undefined,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
+      Accept: 'application/json',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...headers // Permite override de encabezados si es necesario
+      ...headers
     }
   }
 

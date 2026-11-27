@@ -2,7 +2,7 @@ import { type PropsWithChildren } from 'react'
 import { FormBuilderConfigProvider, type FormBuilderConfig } from '../config/form-builder-config'
 import { Toaster } from '../../components/react-sonner'
 
-interface FormBuilderProviderProps extends PropsWithChildren {
+export interface FormBuilderProviderProps extends PropsWithChildren {
   config: Partial<FormBuilderConfig>
   queryClient?: unknown
   queryClientConfig?: unknown

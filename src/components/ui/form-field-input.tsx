@@ -33,78 +33,95 @@ export type OptionType = {
 export const ReactSelectCustomStyles: StylesConfig = {
   control: (base, state) => ({
     ...base,
-    backgroundColor: 'white',
-    borderColor: state.isFocused ? '#2f53eb' : '#D1D5DB', // indigo-600 o gray-300
+    backgroundColor: 'var(--sdi-form-build-background, #ffffff)',
+    borderColor: state.isFocused
+      ? 'var(--sdi-form-build-ring, #2f53eb)'
+      : 'var(--sdi-form-build-input, #D1D5DB)',
+    borderWidth: '1px',
+    borderStyle: 'solid',
     boxShadow: state.isFocused
-      ? '0 1px 2px 0 rgba(0, 0, 0, 0.05)'
+      ? '0 0 0 2px color-mix(in oklab, var(--sdi-form-build-ring, #2f53eb) 25%, transparent)'
       : '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
     '&:hover': {
-      borderColor: '#D1D5DB'
+      borderColor: state.isFocused
+        ? 'var(--sdi-form-build-ring, #2f53eb)'
+        : 'var(--sdi-form-build-input, #D1D5DB)'
     },
-    borderRadius: '0.375rem', // rounded-md
-    minHeight: '1rem', //
+    borderRadius: 'var(--sdi-form-build-radius, 0.5rem)',
+    minHeight: '2rem',
     padding: '0 0.25rem',
     cursor: 'pointer',
-    border: '2 #D1D5DB',
     fontSize: '0.875rem'
   }),
   valueContainer: (base) => ({
     ...base,
     padding: '0 0.5rem'
   }),
-  placeholder: (base, state) => ({
+  input: (base) => ({
     ...base,
-    color: state.isDisabled ? '#9CA3AF' : '#9CA3AF'
+    color: 'var(--sdi-form-build-foreground, #111827)'
+  }),
+  placeholder: (base) => ({
+    ...base,
+    color: 'var(--sdi-form-build-muted-foreground, #9CA3AF)'
   }),
   singleValue: (base, state) => ({
     ...base,
-    color: state.isDisabled ? '#9CA3AF' : 'black'
+    color: state.isDisabled
+      ? 'var(--sdi-form-build-muted-foreground, #9CA3AF)'
+      : 'var(--sdi-form-build-foreground, #111827)'
   }),
   multiValue: (base) => ({
     ...base,
-    backgroundColor: '#E5E7EB', // bg-gray-200
-    borderRadius: '0.375rem', // rounded-md
+    backgroundColor: 'var(--sdi-form-build-muted, #E5E7EB)',
+    borderRadius: '0.375rem',
     padding: '0 0.25rem'
   }),
   multiValueLabel: (base) => ({
     ...base,
-    color: '#111827'
+    color: 'var(--sdi-form-build-foreground, #111827)'
   }),
   multiValueRemove: (base) => ({
     ...base,
-    color: '#6B7280',
+    color: 'var(--sdi-form-build-muted-foreground, #6B7280)',
     '&:hover': {
-      backgroundColor: '#D1D5DB',
-      color: '#111827'
+      backgroundColor: 'var(--sdi-form-build-accent, #D1D5DB)',
+      color: 'var(--sdi-form-build-foreground, #111827)'
     }
   }),
   dropdownIndicator: (base) => ({
     ...base,
-    color: '#9CA3AF'
+    color: 'var(--sdi-form-build-muted-foreground, #9CA3AF)'
   }),
   indicatorSeparator: () => ({
     display: 'none'
   }),
   menu: (base) => ({
     ...base,
-    borderRadius: '0.375rem',
-    // boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
-    borderColor: 'black',
-    border: '10px',
-    padding: 5,
-    zIndex: 50
+    backgroundColor: 'var(--sdi-form-build-popover, #ffffff)',
+    color: 'var(--sdi-form-build-popover-foreground, #111827)',
+    borderRadius: 'var(--sdi-form-build-radius, 0.5rem)',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'var(--sdi-form-build-border, #E5E7EB)',
+    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
+    padding: 4,
+    zIndex: 60
   }),
   option: (base, state) => ({
     ...base,
-    backgroundColor: state.isSelected ? '#D1D5DB' : state.isFocused ? 'white' : 'white',
+    backgroundColor: state.isSelected
+      ? 'var(--sdi-form-build-accent, #E5E7EB)'
+      : state.isFocused
+        ? 'var(--sdi-form-build-muted, #F3F4F6)'
+        : 'transparent',
     '&:hover': {
-      backgroundColor: 'rgba(209, 213, 219, 0.5)'
+      backgroundColor: 'var(--sdi-form-build-muted, rgba(209, 213, 219, 0.5))'
     },
     gap: 0,
-    borderRadius: 5,
-    color: state.isSelected ? 'black' : '#111827',
-
-    padding: '0.5rem 1rem',
+    borderRadius: 6,
+    color: 'var(--sdi-form-build-popover-foreground, #111827)',
+    padding: '0.5rem 0.75rem',
     cursor: 'pointer',
     fontSize: '0.875rem'
   })

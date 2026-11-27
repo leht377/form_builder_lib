@@ -1,7 +1,7 @@
 {
   "name": "sdi-form-builder",
-  "private": true,
   "version": "1.2.0",
+  "description": "Librería de componentes React aislada para creación visual (drag-and-drop) y renderizado dinámico de formularios SDI",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -23,7 +23,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -43,8 +43,8 @@
     "zustand": "^5.0.15"
   },
   "peerDependencies": {
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19"
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

@@ -210,7 +210,7 @@ const FormEditor = ({ id, handleCreateNewVersion, isLoadig }: Props) => {
           const targetSection = sections.find((s) => s.id === overContainer)
           if (activeItem && activeSection && targetSection) {
             reorderQuestion(
-              [...targetSection?.items, activeItem],
+              [...targetSection.items, activeItem],
               targetSection.id.split('-')[0] as any
             )
           }
