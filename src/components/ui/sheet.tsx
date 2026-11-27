@@ -92,11 +92,11 @@ function SheetClose({ onClick, ...props }: React.ComponentProps<"button">) {
 
 const SHEET_SIDE_CLASSES = {
   right:
-    "inset-y-0 right-0 left-auto h-dvh max-h-dvh w-3/4 border-l sm:max-w-sm open:animate-[sdi-form-build-slide-in-right_200ms_ease-out]",
-  left: "inset-y-0 left-0 right-auto h-dvh max-h-dvh w-3/4 border-r sm:max-w-sm open:animate-[sdi-form-build-slide-in-left_200ms_ease-out]",
-  top: "inset-x-0 top-0 bottom-auto h-auto w-full max-w-none border-b open:animate-[sdi-form-build-slide-in-top_200ms_ease-out]",
+    "inset-y-0 right-0 left-auto h-dvh max-h-dvh w-3/4  sm:max-w-sm open:animate-[sdi-form-build-slide-in-right_200ms_ease-out]",
+  left: "inset-y-0 left-0 right-auto h-dvh max-h-dvh w-3/4 sm:max-w-sm open:animate-[sdi-form-build-slide-in-left_200ms_ease-out]",
+  top: "inset-x-0 top-0 bottom-auto h-auto w-full max-w-none open:animate-[sdi-form-build-slide-in-top_200ms_ease-out]",
   bottom:
-    "inset-x-0 bottom-0 top-auto h-auto w-full max-w-none border-t open:animate-[sdi-form-build-slide-in-bottom_200ms_ease-out]",
+    "inset-x-0 bottom-0 top-auto h-auto w-full max-w-none open:animate-[sdi-form-build-slide-in-bottom_200ms_ease-out]",
 } as const
 
 function SheetContent({
